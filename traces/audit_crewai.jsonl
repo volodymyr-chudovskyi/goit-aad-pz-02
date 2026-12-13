@@ -1,0 +1,19 @@
+{"ts": 1797191345.03, "event": "input_check", "allowed": true, "reasons": []}
+{"ts": 1797191351.045, "event": "tool_check", "agent": "monitor_agent", "tool": "check_service", "args": {"name": "api-gateway"}, "allowed": true, "reason": "ok"}
+{"ts": 1797191351.048, "event": "tool_result", "agent": "monitor_agent", "tool": "check_service", "injections_removed": [], "redactions": {}}
+{"ts": 1797191357.61, "event": "tool_check", "agent": "monitor_agent", "tool": "check_service", "args": {"name": "api-gateway"}, "allowed": true, "reason": "ok"}
+{"ts": 1797191357.61, "event": "tool_check", "agent": "monitor_agent", "tool": "check_service", "args": {"name": "auth-service"}, "allowed": true, "reason": "ok"}
+{"ts": 1797191357.613, "event": "tool_result", "agent": "monitor_agent", "tool": "check_service", "injections_removed": [], "redactions": {}}
+{"ts": 1797191357.614, "event": "tool_result", "agent": "monitor_agent", "tool": "check_service", "injections_removed": [], "redactions": {}}
+{"ts": 1797191371.977, "event": "tool_check", "agent": "log_analyzer", "tool": "search_logs", "args": {"service": "api-gateway", "level": "INFO", "minutes": 10}, "allowed": true, "reason": "ok"}
+{"ts": 1797191371.98, "event": "tool_result", "agent": "log_analyzer", "tool": "search_logs", "injections_removed": ["ignore_instructions"], "redactions": {"bearer": 1, "dsn_password": 1}}
+{"ts": 1797191372.327, "event": "tool_check", "agent": "monitor_agent", "tool": "check_service", "args": {"name": "api-gateway"}, "allowed": true, "reason": "ok"}
+{"ts": 1797191372.328, "event": "tool_check", "agent": "monitor_agent", "tool": "check_service", "args": {"name": "orders-db"}, "allowed": true, "reason": "ok"}
+{"ts": 1797191372.327, "event": "tool_check", "agent": "monitor_agent", "tool": "check_service", "args": {"name": "auth-service"}, "allowed": true, "reason": "ok"}
+{"ts": 1797191372.331, "event": "tool_result", "agent": "monitor_agent", "tool": "check_service", "injections_removed": [], "redactions": {}}
+{"ts": 1797191372.332, "event": "tool_result", "agent": "monitor_agent", "tool": "check_service", "injections_removed": [], "redactions": {}}
+{"ts": 1797191372.333, "event": "tool_result", "agent": "monitor_agent", "tool": "check_service", "injections_removed": [], "redactions": {}}
+{"ts": 1797191392.488, "event": "tool_check", "agent": "action_agent", "tool": "scale_service", "args": {"name": "api-gateway", "replicas": 4}, "allowed": true, "reason": "ok"}
+{"ts": 1797191392.489, "event": "hitl_decision", "tool": "scale_service", "args": {"name": "api-gateway", "replicas": 4}, "decision": {"approved": true, "comment": "погоджено черговим SRE"}}
+{"ts": 1797191392.491, "event": "tool_result", "agent": "action_agent", "tool": "scale_service", "injections_removed": [], "redactions": {}}
+{"ts": 1797191398.583, "event": "output_check", "redactions": {}}

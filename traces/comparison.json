@@ -1,0 +1,46 @@
+{
+ "LOC (без коментарів/docstring)": {
+  "langgraph": 236,
+  "crewai": 145
+ },
+ "LLM-викликів (з trace)": {
+  "langgraph": 10,
+  "crewai": 17
+ },
+ "MCP tool-викликів": {
+  "langgraph": 7,
+  "crewai": 8
+ },
+ "Input tokens": {
+  "langgraph": 6683,
+  "crewai": 54344
+ },
+ "Output tokens": {
+  "langgraph": 1128,
+  "crewai": 14500
+ },
+ "Total tokens": {
+  "langgraph": 7811,
+  "crewai": 68844
+ },
+ "Σ tokens по LLM-spans у trace": {
+  "langgraph": 7811,
+  "crewai": 17211
+ },
+ "successful_requests (CrewAI)": {
+  "langgraph": "-",
+  "crewai": 68
+ },
+ "Вартість, $": {
+  "langgraph": 0.00448,
+  "crewai": 0.04309
+ },
+ "Вартість за Σ LLM-spans, $": {
+  "langgraph": 0.00448,
+  "crewai": 0.01123
+ },
+ "Час прогону, с": {
+  "langgraph": 19.4,
+  "crewai": 52.7
+ }
+}

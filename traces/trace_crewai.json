@@ -1,0 +1,396 @@
+[
+ {
+  "type": "agent_start",
+  "agent": "Crew Manager",
+  "t": 0.76
+ },
+ {
+  "type": "llm",
+  "agent": "Crew Manager",
+  "model": "gpt-4.1-mini",
+  "t": 5.14,
+  "prompt_tokens": 445,
+  "completion_tokens": 286
+ },
+ {
+  "type": "agent_start",
+  "agent": "monitor_agent",
+  "t": 5.15
+ },
+ {
+  "type": "agent_start",
+  "agent": "monitor_agent",
+  "t": 5.15
+ },
+ {
+  "type": "agent_start",
+  "agent": "monitor_agent",
+  "t": 5.15
+ },
+ {
+  "type": "agent_start",
+  "agent": "monitor_agent",
+  "t": 5.15
+ },
+ {
+  "type": "tool",
+  "agent": "Crew Manager",
+  "tool": "delegate_work_to_coworker",
+  "args": {
+   "task": "Перевірити метрики upstream сервісу auth-service, зокрема час відповіді, кількість запитів, помилки, та інші релевантні метрики, щоб визначити, чи auth-service спричиняє затримку в api-gateway.",
+   "context": "Алерт: API gateway response time > 5s. Потрібно перевірити метрики auth-service, який є upstream для api-gateway, щоб визначити, чи він є джерелом проблеми.",
+   "coworker": "monitor_agent"
+  },
+  "latency_s": 0.005,
+  "output_preview": "Error executing task with agent 'monitor_agent'. Error: Executor is already running. Cannot invoke the same executor instance concurrently."
+ },
+ {
+  "type": "llm",
+  "agent": "monitor_agent",
+  "model": "gpt-4.1-mini",
+  "t": 6.01,
+  "prompt_tokens": 330,
+  "completion_tokens": 16
+ },
+ {
+  "type": "tool",
+  "agent": "monitor_agent",
+  "tool": "check_service",
+  "args": {
+   "name": "api-gateway"
+  },
+  "latency_s": 0.003,
+  "output_preview": "{\"name\": \"api-gateway\", \"cpu\": 91, \"memory\": 74, \"p95_latency_ms\": 5830, \"replicas\": 2, \"status\": \"degraded\", \"uptime_h\": 312}"
+ },
+ {
+  "type": "llm",
+  "agent": "monitor_agent",
+  "model": "gpt-4.1-mini",
+  "t": 8.69,
+  "prompt_tokens": 406,
+  "completion_tokens": 167
+ },
+ {
+  "type": "agent_end",
+  "agent": "monitor_agent",
+  "t": 8.69,
+  "output_chars": 496
+ },
+ {
+  "type": "tool",
+  "agent": "Crew Manager",
+  "tool": "delegate_work_to_coworker",
+  "args": {
+   "task": "Перевірити метрики api-gateway, зокрема час відповіді, кількість запитів, помилки, та інші релевантні метрики, щоб визначити причину затримки більше 5 секунд.",
+   "context": "Алерт: API gateway response time > 5s. Потрібно перевірити метрики api-gateway, щоб зрозуміти, які саме метрики показують аномалії, що можуть спричиняти затримку відповіді більше 5 секунд.",
+   "coworker": "monitor_agent"
+  },
+  "latency_s": 3.549,
+  "output_preview": "Метрики сервісу api-gateway показують наступне:\n- CPU використання: 91% (високе навантаження)\n- Використання пам'яті: 74%\n- p95 latency (час відповіді 95-го про"
+ },
+ {
+  "type": "llm",
+  "agent": "Crew Manager",
+  "model": "gpt-4.1-mini",
+  "t": 11.3,
+  "prompt_tokens": 940,
+  "completion_tokens": 133
+ },
+ {
+  "type": "agent_start",
+  "agent": "monitor_agent",
+  "t": 11.31
+ },
+ {
+  "type": "llm",
+  "agent": "monitor_agent",
+  "model": "gpt-4.1-mini",
+  "t": 12.58,
+  "prompt_tokens": 326,
+  "completion_tokens": 47
+ },
+ {
+  "type": "tool",
+  "agent": "monitor_agent",
+  "tool": "check_service",
+  "args": {
+   "name": "api-gateway"
+  },
+  "latency_s": 0.004,
+  "output_preview": "{\"name\": \"api-gateway\", \"cpu\": 91, \"memory\": 74, \"p95_latency_ms\": 5830, \"replicas\": 2, \"status\": \"degraded\", \"uptime_h\": 312}"
+ },
+ {
+  "type": "tool",
+  "agent": "monitor_agent",
+  "tool": "check_service",
+  "args": {
+   "name": "auth-service"
+  },
+  "latency_s": 0.004,
+  "output_preview": "{\"name\": \"auth-service\", \"cpu\": 38, \"memory\": 61, \"p95_latency_ms\": 420, \"replicas\": 3, \"status\": \"healthy\", \"uptime_h\": 96}"
+ },
+ {
+  "type": "llm",
+  "agent": "monitor_agent",
+  "model": "gpt-4.1-mini",
+  "t": 16.74,
+  "prompt_tokens": 485,
+  "completion_tokens": 215
+ },
+ {
+  "type": "agent_end",
+  "agent": "monitor_agent",
+  "t": 16.75,
+  "output_chars": 567
+ },
+ {
+  "type": "tool",
+  "agent": "Crew Manager",
+  "tool": "delegate_work_to_coworker",
+  "args": {
+   "task": "Перевірити метрики upstream сервісу auth-service, зокрема час відповіді, кількість запитів, помилки, та інші релевантні метрики, щоб визначити, чи auth-service спричиняє затримку в api-gateway.",
+   "context": "Алерт: API gateway response time > 5s. Потрібно перевірити метрики auth-service, який є upstream для api-gateway, щоб визначити, чи він є джерелом проблеми.",
+   "coworker": "monitor_agent"
+  },
+  "latency_s": 5.441,
+  "output_preview": "Метрики сервісу auth-service:\n- CPU: 38%\n- Пам'ять: 61%\n- p95 latency (час відповіді): 420 мс\n- Кількість реплік: 3\n- Статус: healthy\n- Uptime: 96 годин\n\nМетрик"
+ },
+ {
+  "type": "llm",
+  "agent": "Crew Manager",
+  "model": "gpt-4.1-mini",
+  "t": 20.79,
+  "prompt_tokens": 1300,
+  "completion_tokens": 308
+ },
+ {
+  "type": "agent_end",
+  "agent": "Crew Manager",
+  "t": 20.79,
+  "output_chars": 844
+ },
+ {
+  "type": "agent_start",
+  "agent": "Crew Manager",
+  "t": 20.8
+ },
+ {
+  "type": "llm",
+  "agent": "Crew Manager",
+  "model": "gpt-4.1-mini",
+  "t": 25.9,
+  "prompt_tokens": 768,
+  "completion_tokens": 291
+ },
+ {
+  "type": "agent_start",
+  "agent": "log_analyzer",
+  "t": 25.9
+ },
+ {
+  "type": "agent_start",
+  "agent": "monitor_agent",
+  "t": 25.9
+ },
+ {
+  "type": "llm",
+  "agent": "log_analyzer",
+  "model": "gpt-4.1-mini",
+  "t": 26.95,
+  "prompt_tokens": 377,
+  "completion_tokens": 24
+ },
+ {
+  "type": "tool",
+  "agent": "log_analyzer",
+  "tool": "search_logs",
+  "args": {
+   "service": "api-gateway",
+   "level": "INFO",
+   "minutes": 10
+  },
+  "latency_s": 0.003,
+  "output_preview": "{\"service\": \"api-gateway\", \"level\": \"INFO\", \"minutes\": 10, \"count\": 9, \"entries\": [{\"ts\": \"2026-12-13T21:39:00Z\", \"minutes_ago\": 1, \"service\": \"api-gateway\", \"l"
+ },
+ {
+  "type": "llm",
+  "agent": "monitor_agent",
+  "model": "gpt-4.1-mini",
+  "t": 27.3,
+  "prompt_tokens": 330,
+  "completion_tokens": 62
+ },
+ {
+  "type": "tool",
+  "agent": "monitor_agent",
+  "tool": "check_service",
+  "args": {
+   "name": "api-gateway"
+  },
+  "latency_s": 0.004,
+  "output_preview": "{\"name\": \"api-gateway\", \"cpu\": 91, \"memory\": 74, \"p95_latency_ms\": 5830, \"replicas\": 2, \"status\": \"degraded\", \"uptime_h\": 312}"
+ },
+ {
+  "type": "tool",
+  "agent": "monitor_agent",
+  "tool": "check_service",
+  "args": {
+   "name": "orders-db"
+  },
+  "latency_s": 0.004,
+  "output_preview": "{\"name\": \"orders-db\", \"cpu\": 55, \"memory\": 82, \"p95_latency_ms\": 35, \"replicas\": 1, \"status\": \"healthy\", \"uptime_h\": 1440}"
+ },
+ {
+  "type": "tool",
+  "agent": "monitor_agent",
+  "tool": "check_service",
+  "args": {
+   "name": "auth-service"
+  },
+  "latency_s": 0.005,
+  "output_preview": "{\"name\": \"auth-service\", \"cpu\": 38, \"memory\": 61, \"p95_latency_ms\": 420, \"replicas\": 3, \"status\": \"healthy\", \"uptime_h\": 96}"
+ },
+ {
+  "type": "llm",
+  "agent": "monitor_agent",
+  "model": "gpt-4.1-mini",
+  "t": 30.86,
+  "prompt_tokens": 554,
+  "completion_tokens": 203
+ },
+ {
+  "type": "agent_end",
+  "agent": "monitor_agent",
+  "t": 30.86,
+  "output_chars": 599
+ },
+ {
+  "type": "tool",
+  "agent": "Crew Manager",
+  "tool": "delegate_work_to_coworker",
+  "args": {
+   "task": "Моніторити поточне навантаження та стан api-gateway, щоб підтвердити аномалії та зібрати додаткові дані про використання ресурсів і затримки.",
+   "context": "Алерт: API gateway response time > 5s. Метрики api-gateway показують високе CPU використання (91%), p95 latency 5830 мс, degraded статус. Auth-service працює нормально. Потрібно підтвердити аномалії та зібрати додаткові дані.",
+   "coworker": "monitor_agent"
+  },
+  "latency_s": 4.961,
+  "output_preview": "Підтверджую аномалії в api-gateway:\n- CPU використання дуже високе — 91%\n- p95 latency становить 5830 мс, що перевищує поріг у 5 секунд\n- статус сервісу — degra"
+ },
+ {
+  "type": "llm",
+  "agent": "log_analyzer",
+  "model": "gpt-4.1-mini",
+  "t": 34.31,
+  "prompt_tokens": 991,
+  "completion_tokens": 624
+ },
+ {
+  "type": "agent_end",
+  "agent": "log_analyzer",
+  "t": 34.31,
+  "output_chars": 1894
+ },
+ {
+  "type": "tool",
+  "agent": "Crew Manager",
+  "tool": "delegate_work_to_coworker",
+  "args": {
+   "task": "Проаналізувати логи api-gateway за останні 10 хвилин для виявлення причин високого часу відповіді (>5 секунд).",
+   "context": "Алерт: API gateway response time > 5s. Метрики api-gateway показують високе CPU використання (91%), p95 latency 5830 мс, degraded статус. Auth-service працює нормально. Потрібно знайти root cause затримки в api-gateway, проаналізувавши логи за останні 10 хвилин.",
+   "coworker": "log_analyzer"
+  },
+  "latency_s": 8.411,
+  "output_preview": "Ось повний вміст логів api-gateway за останні 10 хвилин, що допоможе зрозуміти root cause високого часу відповіді (>5 секунд):\n\n1. 21:39:00 (1 хвилина тому) ERR"
+ },
+ {
+  "type": "llm",
+  "agent": "Crew Manager",
+  "model": "gpt-4.1-mini",
+  "t": 43.17,
+  "prompt_tokens": 1929,
+  "completion_tokens": 595
+ },
+ {
+  "type": "agent_end",
+  "agent": "Crew Manager",
+  "t": 43.17,
+  "output_chars": 1762
+ },
+ {
+  "type": "agent_start",
+  "agent": "Crew Manager",
+  "t": 43.18
+ },
+ {
+  "type": "llm",
+  "agent": "Crew Manager",
+  "model": "gpt-4.1-mini",
+  "t": 46.45,
+  "prompt_tokens": 1411,
+  "completion_tokens": 231
+ },
+ {
+  "type": "agent_start",
+  "agent": "action_agent",
+  "t": 46.45
+ },
+ {
+  "type": "llm",
+  "agent": "action_agent",
+  "model": "gpt-4.1-mini",
+  "t": 47.46,
+  "prompt_tokens": 602,
+  "completion_tokens": 21
+ },
+ {
+  "type": "tool",
+  "agent": "action_agent",
+  "tool": "scale_service",
+  "args": {
+   "name": "api-gateway",
+   "replicas": 4
+  },
+  "latency_s": 0.003,
+  "output_preview": "{\"name\": \"api-gateway\", \"action\": \"scaled\", \"from\": 2, \"to\": 4}"
+ },
+ {
+  "type": "llm",
+  "agent": "action_agent",
+  "model": "gpt-4.1-mini",
+  "t": 49.13,
+  "prompt_tokens": 657,
+  "completion_tokens": 81
+ },
+ {
+  "type": "agent_end",
+  "agent": "action_agent",
+  "t": 49.13,
+  "output_chars": 254
+ },
+ {
+  "type": "tool",
+  "agent": "Crew Manager",
+  "tool": "delegate_work_to_coworker",
+  "args": {
+   "task": "Викликати tool scale_service для api-gateway з метою збільшення кількості реплік, щоб зменшити навантаження на CPU і покращити час відповіді. Поточна кількість реплік 2, CPU використання 91%, p95 latency 5830 мс, статус degraded. Рекомендується масштабування для покращення продуктивності.",
+   "context": "Аномалії в api-gateway: CPU 91%, p95 latency 5830 мс, degraded статус. Root cause: зменшення max_pool_size призвело до вичерпання connection pool, таймаути, retry storm, високий CPU, GC паузи. Рекомендації: масштабування сервісу для зменшення навантаження, оптимізація retry механізмів, перевірка GC і orders-db. Пропонується дія: масштабування api-gateway шляхом збільшення кількості реплік.",
+   "coworker": "action_agent"
+  },
+  "latency_s": 2.688,
+  "output_preview": "Я збільшив кількість реплік сервісу api-gateway з 2 до 4, щоб зменшити навантаження на CPU і покращити час відповіді. Це має допомогти знизити CPU використання "
+ },
+ {
+  "type": "llm",
+  "agent": "Crew Manager",
+  "model": "gpt-4.1-mini",
+  "t": 53.42,
+  "prompt_tokens": 1735,
+  "completion_tokens": 321
+ },
+ {
+  "type": "agent_end",
+  "agent": "Crew Manager",
+  "t": 53.42,
+  "output_chars": 1014
+ }
+]

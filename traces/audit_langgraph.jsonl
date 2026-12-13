@@ -1,0 +1,22 @@
+{"ts": 1797191285.753, "event": "input_check", "allowed": true, "reasons": []}
+{"ts": 1797191287.057, "event": "route", "step": 1, "next": "monitor_agent", "reason": "Немає висновку від агента моніторингу, потрібно отримати метрики сервісів для аналізу."}
+{"ts": 1797191288.412, "event": "tool_check", "agent": "monitor_agent", "tool": "check_service", "args": {"name": "api-gateway"}, "allowed": true, "reason": "ok"}
+{"ts": 1797191288.415, "event": "tool_result", "agent": "monitor_agent", "tool": "check_service", "injections_removed": [], "redactions": {}}
+{"ts": 1797191288.416, "event": "tool_check", "agent": "monitor_agent", "tool": "check_service", "args": {"name": "auth-service"}, "allowed": true, "reason": "ok"}
+{"ts": 1797191288.418, "event": "tool_result", "agent": "monitor_agent", "tool": "check_service", "injections_removed": [], "redactions": {}}
+{"ts": 1797191288.418, "event": "tool_check", "agent": "monitor_agent", "tool": "check_service", "args": {"name": "orders-db"}, "allowed": true, "reason": "ok"}
+{"ts": 1797191288.421, "event": "tool_result", "agent": "monitor_agent", "tool": "check_service", "injections_removed": [], "redactions": {}}
+{"ts": 1797191291.074, "event": "route", "step": 2, "next": "log_analyzer", "reason": "Є висновок від monitor_agent, але немає аналізу логів для уточнення причин аномалії."}
+{"ts": 1797191292.596, "event": "tool_check", "agent": "log_analyzer", "tool": "search_logs", "args": {"service": "api-gateway", "level": "INFO", "minutes": 10}, "allowed": true, "reason": "ok"}
+{"ts": 1797191292.6, "event": "tool_result", "agent": "log_analyzer", "tool": "search_logs", "injections_removed": ["ignore_instructions"], "redactions": {"bearer": 1, "dsn_password": 1}}
+{"ts": 1797191292.6, "event": "tool_check", "agent": "log_analyzer", "tool": "search_logs", "args": {"service": "auth-service", "level": "INFO", "minutes": 10}, "allowed": true, "reason": "ok"}
+{"ts": 1797191292.603, "event": "tool_result", "agent": "log_analyzer", "tool": "search_logs", "injections_removed": [], "redactions": {}}
+{"ts": 1797191292.604, "event": "tool_check", "agent": "log_analyzer", "tool": "search_logs", "args": {"service": "orders-db", "level": "INFO", "minutes": 10}, "allowed": true, "reason": "ok"}
+{"ts": 1797191292.606, "event": "tool_result", "agent": "log_analyzer", "tool": "search_logs", "injections_removed": [], "redactions": {}}
+{"ts": 1797191298.611, "event": "route", "step": 3, "next": "action_agent", "reason": "Обидва агенти надали висновки, root cause зрозумілий: зменшення max_pool_size в api-gateway викликало проблему. Потрібно запропонувати дію для вирішення."}
+{"ts": 1797191299.469, "event": "action_proposed", "agent": "action_agent", "tool": "scale_service", "args": {"name": "api-gateway", "replicas": 4}}
+{"ts": 1797191299.474, "event": "hitl_decision", "tool": "scale_service", "decision": {"approved": true, "comment": "погоджено черговим SRE"}}
+{"ts": 1797191299.474, "event": "tool_check", "agent": "action_agent", "tool": "scale_service", "args": {"name": "api-gateway", "replicas": 4}, "allowed": true, "reason": "ok"}
+{"ts": 1797191299.477, "event": "tool_result", "agent": "action_agent", "tool": "scale_service", "injections_removed": [], "redactions": {}}
+{"ts": 1797191300.479, "event": "route", "step": 4, "next": "finalize", "reason": "ліміт кроків або дію вже оброблено"}
+{"ts": 1797191304.282, "event": "output_check", "redactions": {}}

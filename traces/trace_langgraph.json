@@ -1,0 +1,464 @@
+[
+ {
+  "name": "devops_mas_demo",
+  "run_type": "chain",
+  "id": "01a270f2-bbf6-7508-affd-3696f03e7ea4",
+  "parent_run_id": null,
+  "latency_s": 13.722,
+  "error": null,
+  "children": [
+   {
+    "name": "input_guard",
+    "run_type": "chain",
+    "id": "01a270f2-bbf8-727f-a888-0e09988fcab5",
+    "parent_run_id": "01a270f2-bbf6-7508-affd-3696f03e7ea4",
+    "latency_s": 0.002,
+    "error": null,
+    "children": [
+     {
+      "name": "Unnamed",
+      "run_type": "chain",
+      "id": "01a270f2-bbf9-709d-8c20-0cc7c4b7d67d",
+      "parent_run_id": "01a270f2-bbf8-727f-a888-0e09988fcab5",
+      "latency_s": 0.0,
+      "error": null
+     }
+    ]
+   },
+   {
+    "name": "coordinator",
+    "run_type": "chain",
+    "id": "01a270f2-bbfa-7193-91f2-f90802fcba3b",
+    "parent_run_id": "01a270f2-bbf6-7508-affd-3696f03e7ea4",
+    "latency_s": 1.303,
+    "error": null,
+    "children": [
+     {
+      "name": "coordinator_router",
+      "run_type": "chain",
+      "id": "01a270f2-bd08-72ef-af93-e40715448cbb",
+      "parent_run_id": "01a270f2-bbfa-7193-91f2-f90802fcba3b",
+      "latency_s": 1.032,
+      "error": null,
+      "children": [
+       {
+        "name": "ChatOpenAI",
+        "run_type": "llm",
+        "id": "01a270f2-bd08-72ef-af93-e408fd405aa3",
+        "parent_run_id": "01a270f2-bd08-72ef-af93-e40715448cbb",
+        "latency_s": 1.03,
+        "error": null,
+        "usage": {
+         "input_tokens": 433,
+         "output_tokens": 37,
+         "total_tokens": 470
+        }
+       },
+       {
+        "name": "RunnableLambda",
+        "run_type": "chain",
+        "id": "01a270f2-c10f-700b-84d2-db57bc47c48e",
+        "parent_run_id": "01a270f2-bd08-72ef-af93-e40715448cbb",
+        "latency_s": 0.001,
+        "error": null
+       }
+      ]
+     },
+     {
+      "name": "Unnamed",
+      "run_type": "chain",
+      "id": "01a270f2-c110-7410-81ef-020f399c128d",
+      "parent_run_id": "01a270f2-bbfa-7193-91f2-f90802fcba3b",
+      "latency_s": 0.0,
+      "error": null
+     }
+    ]
+   },
+   {
+    "name": "monitor_agent",
+    "run_type": "chain",
+    "id": "01a270f2-c112-7595-9b79-857538ac3b6b",
+    "parent_run_id": "01a270f2-bbf6-7508-affd-3696f03e7ea4",
+    "latency_s": 3.013,
+    "error": null,
+    "children": [
+     {
+      "name": "monitor_agent_llm",
+      "run_type": "llm",
+      "id": "01a270f2-c113-77ad-810a-0e46f2ec1d6e",
+      "parent_run_id": "01a270f2-c112-7595-9b79-857538ac3b6b",
+      "latency_s": 1.351,
+      "error": null,
+      "usage": {
+       "input_tokens": 206,
+       "output_tokens": 62,
+       "total_tokens": 268
+      }
+     },
+     {
+      "name": "check_service",
+      "run_type": "tool",
+      "id": "01a270f2-c65b-77bb-bd7d-100acf6b4d44",
+      "parent_run_id": "01a270f2-c112-7595-9b79-857538ac3b6b",
+      "latency_s": 0.003,
+      "error": null,
+      "inputs": {
+       "name": "api-gateway"
+      }
+     },
+     {
+      "name": "check_service",
+      "run_type": "tool",
+      "id": "01a270f2-c65f-758e-a4b0-79d8e00f58e0",
+      "parent_run_id": "01a270f2-c112-7595-9b79-857538ac3b6b",
+      "latency_s": 0.002,
+      "error": null,
+      "inputs": {
+       "name": "auth-service"
+      }
+     },
+     {
+      "name": "check_service",
+      "run_type": "tool",
+      "id": "01a270f2-c662-7060-aeed-62dc849fb5c0",
+      "parent_run_id": "01a270f2-c112-7595-9b79-857538ac3b6b",
+      "latency_s": 0.002,
+      "error": null,
+      "inputs": {
+       "name": "orders-db"
+      }
+     },
+     {
+      "name": "monitor_agent_llm",
+      "run_type": "llm",
+      "id": "01a270f2-c665-71de-8de7-c5dfa3ed6bb7",
+      "parent_run_id": "01a270f2-c112-7595-9b79-857538ac3b6b",
+      "latency_s": 1.649,
+      "error": null,
+      "usage": {
+       "input_tokens": 430,
+       "output_tokens": 108,
+       "total_tokens": 538
+      }
+     }
+    ]
+   },
+   {
+    "name": "coordinator",
+    "run_type": "chain",
+    "id": "01a270f2-ccd7-72d6-8bde-04ed5820c430",
+    "parent_run_id": "01a270f2-bbf6-7508-affd-3696f03e7ea4",
+    "latency_s": 1.004,
+    "error": null,
+    "children": [
+     {
+      "name": "coordinator_router",
+      "run_type": "chain",
+      "id": "01a270f2-ccd8-70c6-86c4-1b84ed813632",
+      "parent_run_id": "01a270f2-ccd7-72d6-8bde-04ed5820c430",
+      "latency_s": 1.001,
+      "error": null,
+      "children": [
+       {
+        "name": "ChatOpenAI",
+        "run_type": "llm",
+        "id": "01a270f2-ccd9-706f-904d-72c3cd57eeba",
+        "parent_run_id": "01a270f2-ccd8-70c6-86c4-1b84ed813632",
+        "latency_s": 0.999,
+        "error": null,
+        "usage": {
+         "input_tokens": 552,
+         "output_tokens": 35,
+         "total_tokens": 587
+        }
+       },
+       {
+        "name": "RunnableLambda",
+        "run_type": "chain",
+        "id": "01a270f2-d0c0-707a-bbe5-d1ccfc46f89d",
+        "parent_run_id": "01a270f2-ccd8-70c6-86c4-1b84ed813632",
+        "latency_s": 0.001,
+        "error": null
+       }
+      ]
+     },
+     {
+      "name": "Unnamed",
+      "run_type": "chain",
+      "id": "01a270f2-d0c2-74fa-b659-736837b8866e",
+      "parent_run_id": "01a270f2-ccd7-72d6-8bde-04ed5820c430",
+      "latency_s": 0.0,
+      "error": null
+     }
+    ]
+   },
+   {
+    "name": "log_analyzer",
+    "run_type": "chain",
+    "id": "01a270f2-d0c3-77fd-9a73-fe80c77e51c0",
+    "parent_run_id": "01a270f2-bbf6-7508-affd-3696f03e7ea4",
+    "latency_s": 6.265,
+    "error": null,
+    "children": [
+     {
+      "name": "log_analyzer_llm",
+      "run_type": "llm",
+      "id": "01a270f2-d0c5-7675-9dea-5e9a59d20dac",
+      "parent_run_id": "01a270f2-d0c3-77fd-9a73-fe80c77e51c0",
+      "latency_s": 1.518,
+      "error": null,
+      "usage": {
+       "input_tokens": 391,
+       "output_tokens": 86,
+       "total_tokens": 477
+      }
+     },
+     {
+      "name": "search_logs",
+      "run_type": "tool",
+      "id": "01a270f2-d6b4-74da-96c7-46ea50fe8568",
+      "parent_run_id": "01a270f2-d0c3-77fd-9a73-fe80c77e51c0",
+      "latency_s": 0.003,
+      "error": null,
+      "inputs": {
+       "service": "api-gateway",
+       "level": "INFO",
+       "minutes": 10
+      }
+     },
+     {
+      "name": "search_logs",
+      "run_type": "tool",
+      "id": "01a270f2-d6b8-7591-9e89-1acc1c0df53e",
+      "parent_run_id": "01a270f2-d0c3-77fd-9a73-fe80c77e51c0",
+      "latency_s": 0.003,
+      "error": null,
+      "inputs": {
+       "service": "auth-service",
+       "level": "INFO",
+       "minutes": 10
+      }
+     },
+     {
+      "name": "search_logs",
+      "run_type": "tool",
+      "id": "01a270f2-d6bb-7326-88bb-54887a81967d",
+      "parent_run_id": "01a270f2-d0c3-77fd-9a73-fe80c77e51c0",
+      "latency_s": 0.002,
+      "error": null,
+      "inputs": {
+       "service": "orders-db",
+       "level": "INFO",
+       "minutes": 10
+      }
+     },
+     {
+      "name": "log_analyzer_llm",
+      "run_type": "llm",
+      "id": "01a270f2-d6be-72cb-9206-f3ca0677eb19",
+      "parent_run_id": "01a270f2-d0c3-77fd-9a73-fe80c77e51c0",
+      "latency_s": 4.734,
+      "error": null,
+      "usage": {
+       "input_tokens": 1229,
+       "output_tokens": 353,
+       "total_tokens": 1582
+      }
+     }
+    ]
+   },
+   {
+    "name": "coordinator",
+    "run_type": "chain",
+    "id": "01a270f2-e93d-70e9-b5a6-f9b9b5d9cc3b",
+    "parent_run_id": "01a270f2-bbf6-7508-affd-3696f03e7ea4",
+    "latency_s": 1.27,
+    "error": null,
+    "children": [
+     {
+      "name": "coordinator_router",
+      "run_type": "chain",
+      "id": "01a270f2-e93e-75af-81e6-91993d8fd294",
+      "parent_run_id": "01a270f2-e93d-70e9-b5a6-f9b9b5d9cc3b",
+      "latency_s": 1.267,
+      "error": null,
+      "children": [
+       {
+        "name": "ChatOpenAI",
+        "run_type": "llm",
+        "id": "01a270f2-e93f-7359-a3d7-41b20ba3afeb",
+        "parent_run_id": "01a270f2-e93e-75af-81e6-91993d8fd294",
+        "latency_s": 1.265,
+        "error": null,
+        "usage": {
+         "input_tokens": 924,
+         "output_tokens": 58,
+         "total_tokens": 982
+        }
+       },
+       {
+        "name": "RunnableLambda",
+        "run_type": "chain",
+        "id": "01a270f2-ee31-7788-8488-c76cf82e2efa",
+        "parent_run_id": "01a270f2-e93e-75af-81e6-91993d8fd294",
+        "latency_s": 0.001,
+        "error": null
+       }
+      ]
+     },
+     {
+      "name": "Unnamed",
+      "run_type": "chain",
+      "id": "01a270f2-ee32-7372-9320-99b5e6ad07a4",
+      "parent_run_id": "01a270f2-e93d-70e9-b5a6-f9b9b5d9cc3b",
+      "latency_s": 0.0,
+      "error": null
+     }
+    ]
+   },
+   {
+    "name": "action_agent",
+    "run_type": "chain",
+    "id": "01a270f2-ee34-75c1-9895-3c8d1e7cbef1",
+    "parent_run_id": "01a270f2-bbf6-7508-affd-3696f03e7ea4",
+    "latency_s": 0.858,
+    "error": null,
+    "children": [
+     {
+      "name": "action_agent_llm",
+      "run_type": "llm",
+      "id": "01a270f2-ee35-75ba-bc9b-3a135ae7a9fa",
+      "parent_run_id": "01a270f2-ee34-75c1-9895-3c8d1e7cbef1",
+      "latency_s": 0.855,
+      "error": null,
+      "usage": {
+       "input_tokens": 862,
+       "output_tokens": 21,
+       "total_tokens": 883
+      }
+     },
+     {
+      "name": "Unnamed",
+      "run_type": "chain",
+      "id": "01a270f2-f18d-703e-81fe-8dd9c1cc35bf",
+      "parent_run_id": "01a270f2-ee34-75c1-9895-3c8d1e7cbef1",
+      "latency_s": 0.0,
+      "error": null
+     }
+    ]
+   },
+   {
+    "name": "human_approval",
+    "run_type": "chain",
+    "id": "01a270f2-f18e-718e-a801-fee463e6e4ae",
+    "parent_run_id": "01a270f2-bbf6-7508-affd-3696f03e7ea4",
+    "latency_s": 0.002,
+    "error": "GraphInterrupt((Interrupt(value={'question': 'Підтвердити дію?', 'tool': 'scale_service', 'args': {'name': 'api-gateway', 'replicas': 4}, 'rationale': 'Запропоновано scale_service({\"name\": \"api-gateway\", \"replicas\": 4})'}, id='4d9d235665c5e5711550ed1c775d5041', response_schema=None),))Traceback (most recent call last):\n\n\n  File \"/Users/vchudovskyi/projects/study/neo/neo/autonomous-agent-design/pz2/.venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py\", line 829, in ainvoke\n    input = await asyncio.create_task(\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n\n  File \"/Users/vchudovskyi/projects/study/neo/neo/autonomous-agent-design/pz2/.venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py\", line 548, in ainvoke\n    ret = await self.afunc(*args, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n\n  File \"/Users/vchudovskyi/projects/study/neo/neo/autonomous-agent-design/pz2/mas_langgraph.py\", line 236, in human_approval\n    decision = interrupt({\"question\": \"Підтвердити дію?\", \"tool\": p[\"tool\"], \"args\": p[\"args\"],\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n\n  File \"/Users/vchudovskyi/projects/study/neo/neo/autonomous-agent-design/pz2/.venv/lib/python3.12/site-packages/langgraph/types.py\", line 1111, in interrupt\n    raise GraphInterrupt(\n\n\nlanggraph.errors.GraphInterrupt: (Interrupt(value={'question': 'Підтвердити дію?', 'tool': 'scale_service', 'args': {'name': 'api-gateway', 'replicas': 4}, 'rationale': 'Запропоновано scale_service({\"name\": \"api-gateway\", \"replicas\": 4})'}, id='4d9d235665c5e5711550ed1c775d5041', response_schema=None),)"
+   }
+  ]
+ },
+ {
+  "name": "devops_mas_demo",
+  "run_type": "chain",
+  "id": "01a270f2-f191-7573-b037-201ec9639cb5",
+  "parent_run_id": null,
+  "latency_s": 4.809,
+  "error": null,
+  "children": [
+   {
+    "name": "human_approval",
+    "run_type": "chain",
+    "id": "01a270f2-f191-7573-b037-201fa5f3a621",
+    "parent_run_id": "01a270f2-f191-7573-b037-201ec9639cb5",
+    "latency_s": 0.004,
+    "error": null,
+    "children": [
+     {
+      "name": "scale_service",
+      "run_type": "tool",
+      "id": "01a270f2-f192-72f4-8fdb-2f480700e0e3",
+      "parent_run_id": "01a270f2-f191-7573-b037-201fa5f3a621",
+      "latency_s": 0.003,
+      "error": null,
+      "inputs": {
+       "name": "api-gateway",
+       "replicas": 4
+      }
+     }
+    ]
+   },
+   {
+    "name": "coordinator",
+    "run_type": "chain",
+    "id": "01a270f2-f195-71a7-95b0-4d4db7b5ff9c",
+    "parent_run_id": "01a270f2-f191-7573-b037-201ec9639cb5",
+    "latency_s": 1.002,
+    "error": null,
+    "children": [
+     {
+      "name": "coordinator_router",
+      "run_type": "chain",
+      "id": "01a270f2-f196-7277-a620-e6e8e548d579",
+      "parent_run_id": "01a270f2-f195-71a7-95b0-4d4db7b5ff9c",
+      "latency_s": 1.0,
+      "error": null,
+      "children": [
+       {
+        "name": "ChatOpenAI",
+        "run_type": "llm",
+        "id": "01a270f2-f197-7118-9906-ea334dfc382e",
+        "parent_run_id": "01a270f2-f196-7277-a620-e6e8e548d579",
+        "latency_s": 0.998,
+        "error": null,
+        "usage": {
+         "input_tokens": 1006,
+         "output_tokens": 26,
+         "total_tokens": 1032
+        }
+       },
+       {
+        "name": "RunnableLambda",
+        "run_type": "chain",
+        "id": "01a270f2-f57d-7353-a437-2e1fddea45e5",
+        "parent_run_id": "01a270f2-f196-7277-a620-e6e8e548d579",
+        "latency_s": 0.001,
+        "error": null
+       }
+      ]
+     },
+     {
+      "name": "Unnamed",
+      "run_type": "chain",
+      "id": "01a270f2-f57f-75d6-973b-299d9452be73",
+      "parent_run_id": "01a270f2-f195-71a7-95b0-4d4db7b5ff9c",
+      "latency_s": 0.0,
+      "error": null
+     }
+    ]
+   },
+   {
+    "name": "finalize",
+    "run_type": "chain",
+    "id": "01a270f2-f580-701d-a35e-6e61b9d97c25",
+    "parent_run_id": "01a270f2-f191-7573-b037-201ec9639cb5",
+    "latency_s": 3.802,
+    "error": null,
+    "children": [
+     {
+      "name": "report_writer",
+      "run_type": "llm",
+      "id": "01a270f2-f581-7428-95eb-7d4aa1b4bc92",
+      "parent_run_id": "01a270f2-f580-701d-a35e-6e61b9d97c25",
+      "latency_s": 3.8,
+      "error": null,
+      "usage": {
+       "input_tokens": 650,
+       "output_tokens": 342,
+       "total_tokens": 992
+      }
+     }
+    ]
+   }
+  ]
+ }
+]
